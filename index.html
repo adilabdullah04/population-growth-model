@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive population growth model using calculus.">
+  <title>Population Growth Model | Calculus Project</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a href="#home" class="logo">Popu<span>Calc.</span></a>
+
+  <button id="menuBtn" class="menu-btn">☰</button>
+
+  <nav>
+    <a href="#home" class="nav-link active">Home</a>
+    <a href="#fundamentals" class="nav-link">Calculus</a>
+    <a href="#exponential" class="nav-link">Models</a>
+    <a href="#simulator" class="nav-link">Simulator</a>
+    <a href="#comparison" class="nav-link">Comparison</a>
+    <a href="#case-study" class="nav-link">Case Study</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="home" class="hero">
+  <div class="hero-content reveal">
+    <span class="eyebrow">UNIVERSITY CALCULUS PROJECT</span>
+    <h1>Understanding Population Growth Through <span>Calculus.</span></h1>
+    <p>
+      Explore how differential equations, derivatives and integration
+      help us understand and predict population changes over time.
+    </p>
+    <div class="hero-buttons">
+      <a href="#simulator" class="btn primary">Explore Simulator →</a>
+      <a href="#fundamentals" class="btn secondary">Learn Calculus</a>
+    </div>
+  </div>
+
+  <div class="hero-chart reveal">
+    <h3>Population Growth Visualization</h3>
+    <div class="chart-box">
+      <canvas id="heroChart"></canvas>
+    </div>
+    <p class="muted">Exponential vs Logistic Growth</p>
+  </div>
+</section>
+
+<section id="fundamentals" class="section reveal">
+  <div class="section-heading">
+    <span class="eyebrow">MATHEMATICAL FOUNDATION</span>
+    <h2>How Does Calculus Work Here?</h2>
+    <p>Three important mathematical concepts form the foundation of our project.</p>
+  </div>
+
+  <div class="cards three">
+    <article class="info-card">
+      <span class="card-number">01</span>
+      <h3>Differential Equations</h3>
+      <p>Describe how population changes with respect to time.</p>
+      <div class="formula">dP/dt = rP</div>
+    </article>
+
+    <article class="info-card">
+      <span class="card-number">02</span>
+      <h3>Derivatives</h3>
+      <p>Calculate the instantaneous rate at which population increases or decreases.</p>
+      <div class="formula">P'(t) = dP/dt</div>
+    </article>
+
+    <article class="info-card">
+      <span class="card-number">03</span>
+      <h3>Integration</h3>
+      <p>Calculate the total population change over a period of time.</p>
+      <div class="formula">∫ P'(t) dt</div>
+    </article>
+  </div>
+</section>
+
+<section id="exponential" class="section reveal">
+  <div class="section-heading">
+    <span class="eyebrow">MATHEMATICAL MODELS</span>
+    <h2>Exponential Growth Model</h2>
+    <p>Population increases at a rate proportional to its current size.</p>
+  </div>
+
+  <div class="model-layout">
+    <div class="model-text">
+      <h3>Differential Equation</h3>
+      <div class="formula large">dP/dt = rP</div>
+
+      <h3>Solution</h3>
+      <div class="formula large">P(t) = P₀eʳᵗ</div>
+
+      <p><b>P₀:</b> Initial population</p>
+      <p><b>r:</b> Growth rate</p>
+      <p><b>t:</b> Time in years</p>
+      <p><b>e:</b> Euler's mathematical constant</p>
+
+      <p>
+        This model assumes unlimited resources and a constant
+        proportional growth rate.
+      </p>
+    </div>
+
+    <div class="model-text">
+      <h3>Derivative</h3>
+      <div class="formula large">P'(t) = rP₀eʳᵗ</div>
+      <p>The derivative tells us the instantaneous growth rate.</p>
+
+      <h3>Integration</h3>
+      <div class="formula large">P(t)-P(0) = ∫₀ᵗ P'(x) dx</div>
+      <p>Integration calculates the accumulated population increase.</p>
+    </div>
+  </div>
+</section>
+
+<section id="logistic" class="section reveal">
+  <div class="section-heading">
+    <span class="eyebrow">LIMITED RESOURCES MODEL</span>
+    <h2>Logistic Growth Model</h2>
+    <p>Population growth slows as it approaches environmental capacity.</p>
+  </div>
+
+  <div class="model-layout">
+    <div class="model-text">
+      <h3>Differential Equation</h3>
+      <div class="formula large">dP/dt = rP(1-P/K)</div>
+
+      <h3>Solution</h3>
+      <div class="formula large">
+        P(t) = K / [1 + ((K-P₀)/P₀)e⁻ʳᵗ]
+      </div>
+
+      <p><b>K:</b> Environmental carrying capacity</p>
+      <p><b>P₀:</b> Initial population</p>
+      <p><b>r:</b> Intrinsic growth rate</p>
+    </div>
+
+    <div class="model-text">
+      <h3>Important Mathematical Result</h3>
+      <div class="formula large">P = K/2</div>
+      <p>At half the carrying capacity, the logistic growth rate reaches its maximum.</p>
+
+      <div class="formula large">Maximum Rate = rK/4</div>
+
+      <p>As population approaches K, the growth rate approaches zero.</p>
+    </div>
+  </div>
+</section>
+
+<section id="simulator" class="section reveal">
+  <div class="section-heading">
+    <span class="eyebrow">INTERACTIVE CALCULATOR</span>
+    <h2>Population Growth Simulator</h2>
+    <p>Change the values and observe how calculus predicts population growth.</p>
+  </div>
+
+  <div class="simulator-panel">
+    <div class="input-panel">
+      <h3>Simulation Parameters</h3>
+
+      <label for="p0">Initial Population (P₀)</label>
+      <input id="p0" type="number" value="100000" min="1">
+
+      <label for="rate">Annual Growth Rate (%)</label>
+      <input id="rate" type="number" value="3" min="0" max="100" step="0.1">
+
+      <label for="years">Time Period (Years)</label>
+      <input id="years" type="number" value="50" min="1" max="200">
+
+      <label for="capacity">Carrying Capacity (K)</label>
+      <input id="capacity" type="number" value="250000" min="1">
+
+      <h3>Select Growth Model</h3>
+      <label class="choice"><input id="mExp" name="model" type="radio" checked> Exponential</label>
+      <label class="choice"><input id="mLog" name="model" type="radio"> Logistic</label>
+
+      <label class="choice"><input id="overlayBoth" type="checkbox" checked> Compare both models</label>
+      <label class="choice"><input id="showEuler" type="checkbox"> Show Euler approximation</label>
+
+      <label for="tSlider">Select Time: <span id="tLabel">25</span> years</label>
+      <input id="tSlider" type="range" min="0" max="1000" value="500">
+
+      <label for="nSteps">Integration Steps</label>
+      <input id="nSteps" type="number" min="1" max="100" value="5">
+
+      <div class="button-group">
+        <button id="presetCity" class="btn primary">Default City</button>
+        <button id="presetFast" class="btn secondary">Fast Growth</button>
+        <button id="presetHabitat" class="btn secondary">Habitat</button>
+        <button id="resetBtn" class="btn secondary">Reset</button>
+      </div>
+
+      <div id="inputMsg" class="input-message"></div>
+      <p id="cdnWarning" hidden class="warning">Chart.js could not load. Check your internet connection.</p>
+    </div>
+
+    <div class="results-panel">
+      <h3>Population Dashboard</h3>
+
+      <div class="cards stats-grid">
+        <article class="stat-card"><span>Initial Population</span><strong id="dInitial">100,000</strong><small id="dInitialSub">at t = 0</small></article>
+        <article class="stat-card"><span>Predicted Population</span><strong id="dPredicted">—</strong><small id="dPredictedSub">—</small></article>
+        <article class="stat-card"><span>Population Increase</span><strong id="dIncrease">—</strong><small id="dIncreaseSub">—</small></article>
+        <article class="stat-card"><span>Growth Rate</span><strong id="dRate">—</strong><small id="dRateSub">—</small></article>
+        <article class="stat-card"><span>Carrying Capacity</span><strong id="dCapacity">—</strong><small id="dCapacitySub">—</small></article>
+        <article class="stat-card"><span>Model Ratio</span><strong id="dCompare">—</strong><small id="dCompareSub">—</small></article>
+      </div>
+
+      <div class="chart-card">
+        <h3>Population vs Time</h3>
+        <div class="chart-box"><canvas id="popChart"></canvas></div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Growth Rate vs Time</h3>
+        <div class="chart-box"><canvas id="rateChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-heading">
+    <span class="eyebrow">DERIVATIVE ANALYSIS</span>
+    <h2>Instantaneous Growth Rate</h2>
+    <p>Compare the analytical derivative with a numerical derivative.</p>
+  </div>
+
+  <div class="cards stats-grid">
+    <article class="stat-card"><span>Population P(t)</span><strong id="dPt">—</strong></article>
+    <article class="stat-card"><span>Analytical Derivative</span><strong id="dAnalytic">—</strong></article>
+    <article class="stat-card"><span>Numerical Derivative</span><strong id="dNumeric">—</strong></article>
+    <article class="stat-card"><span>Difference</span><strong id="dError">—</strong></article>
+  </div>
+
+  <div class="formula-box">
+    <h3>Derivative Calculation</h3>
+    <p id="dFormula">Change the simulator values to calculate.</p>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-heading">
+    <span class="eyebrow">INTEGRAL CALCULUS</span>
+    <h2>Integration Explorer</h2>
+    <p>Calculate the area under the population growth rate curve.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-box"><canvas id="integralChart"></canvas></div>
+  </div>
+
+  <div id="integralOut"></div>
+</section>
+
+<section class="section reveal">
+  <div class="section-heading">
+    <span class="eyebrow">NUMERICAL METHODS</span>
+    <h2>ODE Solver Comparison</h2>
+    <p>Compare Euler's method and Runge-Kutta 4 with the exact solution.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Step Size</th>
+          <th>Steps</th>
+          <th>Euler Result</th>
+          <th>Euler Error</th>
+          <th>RK4 Result</th>
+          <th>RK4 Error</th>
+        </tr>
+      </thead>
+      <tbody id="odeTable"></tbody>
+    </table>
+  </div>
+  <p id="odeNote" class="muted"></p>
+</section>
+
+<section id="comparison" class="section reveal">
+  <div class="section-heading">
+    <span class="eyebrow">MATHEMATICAL COMPARISON</span>
+    <h2>Exponential vs Logistic Growth</h2>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-box"><canvas id="compChart"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <h3>Population vs Growth Rate</h3>
+    <div class="chart-box"><canvas id="phaseChart"></canvas></div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>Exponential</th>
+          <th>Logistic</th>
+          <th>Difference</th>
+          <th>Exp Rate</th>
+          <th>Log Rate</th>
+        </tr>
+      </thead>
+      <tbody id="compTable"></tbody>
+    </table>
+  </div>
+
+  <ul id="compInsights" class="insights-list"></ul>
+</section>
+
+<section id="case-study" class="section reveal">
+  <div class="section-heading">
+    <span class="eyebrow">REAL-WORLD APPLICATION</span>
+    <h2>City Population Case Study</h2>
+    <p>Explore a hypothetical city with limited resources.</p>
+  </div>
+
+  <div class="case-banner">
+    <div><span>Initial Population</span><strong>100,000</strong></div>
+    <div><span>Annual Growth</span><strong>3%</strong></div>
+    <div><span>Carrying Capacity</span><strong>250,000</strong></div>
+    <div><span>Prediction Period</span><strong>50 Years</strong></div>
+  </div>
+
+  <button id="loadCase" class="btn primary">Load Case in Simulator</button>
+
+  <div class="chart-card">
+    <h3>City Population Prediction</h3>
+    <div class="chart-box"><canvas id="caseChart"></canvas></div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>Exponential</th>
+          <th>Logistic</th>
+          <th>Difference</th>
+          <th>Exp Rate</th>
+          <th>Log Rate</th>
+        </tr>
+      </thead>
+      <tbody id="caseTable"></tbody>
+    </table>
+  </div>
+
+  <ul id="caseInsights" class="insights-list"></ul>
+  <p class="muted">Note: All city population values are hypothetical assumptions for educational purposes.</p>
+</section>
+
+<section class="section reveal">
+  <div class="section-heading">
+    <span class="eyebrow">WORKED EXAMPLES</span>
+    <h2>Calculus in Action</h2>
+  </div>
+
+  <div class="cards two">
+    <article class="info-card">
+      <h3>Example 1: Exponential Growth</h3>
+      <p>Initial population = 1,000, Growth rate = 5%, Time = 10 years.</p>
+      <div class="formula">P(t) = P₀eʳᵗ</div>
+      <p>Calculated population: <b id="ex1P">—</b></p>
+      <p>Analytical derivative: <b id="ex1dP">—</b></p>
+      <p>Numerical derivative: <b id="ex1Num">—</b></p>
+    </article>
+
+    <article class="info-card">
+      <h3>Example 2: Logistic Growth</h3>
+      <p>Initial population = 1,000, Growth rate = 5%, Capacity = 10,000.</p>
+      <div class="formula">dP/dt = rP(1-P/K)</div>
+      <p>Population at year 20: <b id="ex2P">—</b></p>
+      <p>Analytical derivative: <b id="ex2dP">—</b></p>
+      <p>Numerical derivative: <b id="ex2Num">—</b></p>
+    </article>
+  </div>
+
+  <article class="info-card">
+    <h3>Example 3: Integration using Trapezoid Rule</h3>
+    <p>Estimate accumulated population growth over 10 years.</p>
+    <div id="exIntegral"></div>
+  </article>
+</section>
+
+<section class="section conclusion reveal">
+  <span class="eyebrow">PROJECT CONCLUSION</span>
+  <h2>Calculus Makes Population Prediction Possible.</h2>
+  <p>
+    Differential equations model population changes, derivatives
+    measure instantaneous growth rates, and integration calculates
+    accumulated population changes. Together, these concepts
+    demonstrate the practical importance of calculus in population modelling.
+  </p>
+</section>
+
+<section class="section reveal">
+  <div class="section-heading">
+    <span class="eyebrow">ACADEMIC SOURCES</span>
+    <h2>References</h2>
+  </div>
+
+  <ul class="references">
+    <li><a href="https://openstax.org/subjects/math" target="_blank" rel="noopener">OpenStax Mathematics</a></li>
+    <li><a href="https://openstax.org/details/books/calculus-volume-2" target="_blank" rel="noopener">OpenStax Calculus Volume 2</a></li>
+    <li><a href="https://math.libretexts.org/" target="_blank" rel="noopener">Mathematics LibreTexts</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>Population Growth Model | University Calculus Project</p>
+  <p>Mathematical Modelling • Differential Equations • Integration</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
